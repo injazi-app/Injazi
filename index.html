@@ -366,7 +366,7 @@ function applyLang(){
 function build(){days=[];var n=new Date();for(var i=0;i<N;i++){var d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i-OFF);days.push({date:d,k:key(d)})}}
 function val(i){return store[days[i].k]||0}
 function render(){
-  var o=LC(),f=days[N-1].date,l=days[0].date,po={day:'numeric',month:'short'},max=43200,h='';
+  var o=LC(),f=days[N-1].date,l=days[0].date,po={day:'numeric',month:'short'},max=1,h='';
   $('ttl').textContent=OFF===0?T(N===7?'l7':'l30'):f.toLocaleDateString(o,po)+' – '+l.toLocaleDateString(o,po);
   $('newer').disabled=OFF===0;
   for(var i=0;i<N;i++)max=Math.max(max,val(i));
@@ -590,7 +590,7 @@ function shotCanvas(bgImg){
   text(T('app'),W/2,100,48,700,tx,'center');
   box(50,150,W-100,H-200,60);x.fillStyle=v('--card');x.fill();x.strokeStyle=v('--edge');x.lineWidth=2;x.stroke();
   text($('ttl').textContent,W/2,245,46,700,tx,'center',860);
-  var max=43200,i;for(i=0;i<N;i++)max=Math.max(max,val(i));
+  var max=1,i;for(i=0;i<N;i++)max=Math.max(max,val(i));
   var cw=880/N,bw=N===7?36:14,base=700,full=380;
   days.forEach(function(d,i){
     var cx=rtl?980-cw*(i+.5):100+cw*(i+.5),n=val(i),on=i===sel;
